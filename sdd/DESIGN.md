@@ -121,7 +121,7 @@ sequenceDiagram
 - The target environment: ASUS NUC 15 Pro+, Intel Core Ultra 5 225H, 32 GB, Ubuntu Server 26.04 LTS, Docker Engine with the rootful daemon.
 - One Docker container on the target host, with the host network.
 - `compose.yaml` of this project defines the container, with the restart policy `unless-stopped`.
-- The image holds the code. `update.sh` on the host pulls, builds and starts the container.
+- The image holds the code. `prepare.sh` of this project makes the host folders and files. `deploy.sh` of the deployment project deploys the image of a release.
 
 ## 10. Architecture decisions
 
