@@ -67,7 +67,7 @@ HTTP on SERVICE_HOST (`127.0.0.1`), port SERVICE_PORT (38446). No authentication
 | `GET /identities/{id}` | One identity, with the list of its samples. |
 | `PUT /identities/{id}/metadata` | Body: `name` and free fields. Replaces the metadata. |
 | `GET /identities/{id}/samples/{sample}` | The audio of one sample. |
-| `POST /identities/{id}/merge` | Body: `other` (identity ID). Moves the samples and fingerprints of `other` into this identity and deletes `other`. |
+| `POST /identities/{id}/merge` | Body: `other` (identity ID). Moves the samples and fingerprints of `other` into this identity and deletes `other`. The merged identity can have more than MAX_SAMPLES (5) samples. |
 | `DELETE /identities/{id}` | Deletes the identity with its files. |
 | `GET /` | The review web page (section 6.1.2). |
 | Errors | `400` for a bad request, `404` for an unknown identity or sample, `500` when the service cannot write the files of an identity. A write that fails changes no file of the identity. |
@@ -140,4 +140,4 @@ The decisions are in [ADL.md](ADL.md). This project has no ADR.
 | SERVICE_HOST | `127.0.0.1` | — | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Address that the service listens on |
 | SERVICE_PORT | 38446 | — | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Port of the service |
 | MATCH_THRESHOLD | **MISSING** ([#5](https://github.com/npstash/gustaw_persona_db/issues/5)) | — | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Minimum score of a match |
-| MAX_SAMPLES | 5 | samples | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Maximum number of samples of one identity |
+| MAX_SAMPLES | 5 | samples | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Maximum number of samples of one identity after an add of a sample. A merge keeps all samples |
