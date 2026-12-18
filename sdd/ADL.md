@@ -15,3 +15,4 @@ The commit ID of each entry below is the last commit of voice_code at the time o
 - 20261115-04 Nestor 40d86ef1d4e4 An identity keeps a limited number of samples
 - 20261115-05 Nestor 40d86ef1d4e4 Persona DB is its own project and repository, with the service variant of the SDD
 - 20261117-01 Opus-5.5 e6245ade6eb2 A write that fails gives 500 and changes no file of the identity
+- 20261218-01 Nestor bdab03229534 A merge keeps all samples of both identities, also more than MAX_SAMPLES
