@@ -2,7 +2,7 @@
 
 This project uses the service variant of the SDD process. Section 6 defines the required behaviour of the service.
 
-Not implemented: this document is the design before the implementation. It defines only the API and the data rules. The inside of the service is not designed yet. The open work is in the [GitHub issues](https://github.com/npstash/gustaw_persona_db/issues).
+Not implemented: this document is the design before the implementation. It defines only the API and the data rules. The inside of the service is not designed yet. The open work is in the [GitHub issues](https://github.com/npstash/gustav_persona_db/issues).
 
 ## 1. Overview
 
@@ -48,7 +48,7 @@ flowchart TD
 
 ## 5. Components (C4 level 3)
 
-**MISSING:** the components are not designed yet ([#1](https://github.com/npstash/gustaw_persona_db/issues/1)).
+**MISSING:** the components are not designed yet ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
 
 ## 6. Interfaces
 
@@ -90,7 +90,7 @@ Rules:
 
 ### 6.2 Component interfaces
 
-**MISSING:** the components are not designed yet (section 5, [#1](https://github.com/npstash/gustaw_persona_db/issues/1)).
+**MISSING:** the components are not designed yet (section 5, [#1](https://github.com/npstash/gustav_persona_db/issues/1)).
 
 ## 7. Key flows
 
@@ -114,7 +114,7 @@ sequenceDiagram
 - One folder for each identity in the data folder.
 - The folder holds the metadata, each fingerprint with the ID of its model, and each voice sample.
 - A write changes only the files of one identity.
-- **MISSING:** the file formats ([#1](https://github.com/npstash/gustaw_persona_db/issues/1)).
+- **MISSING:** the file formats ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
 
 ## 9. Deployment
 
@@ -129,15 +129,15 @@ The decisions are in [ADL.md](ADL.md). This project has no ADR.
 
 ## 11. Open issues
 
-- **MISSING:** the components, the file formats, the technology of the web page ([#1](https://github.com/npstash/gustaw_persona_db/issues/1)).
-- **MISSING:** the match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustaw_persona_db/issues/5)).
-- After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustaw_persona_db/issues/6)).
+- **MISSING:** the components, the file formats, the technology of the web page ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
+- **MISSING:** the match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustav_persona_db/issues/5)).
+- After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustav_persona_db/issues/6)).
 
 ## 12. Default values
 
 | Name | Default | Unit | Configuration key | Meaning |
 | --- | --- | --- | --- | --- |
-| SERVICE_HOST | `127.0.0.1` | — | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Address that the service listens on |
-| SERVICE_PORT | 38446 | — | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Port of the service |
-| MATCH_THRESHOLD | **MISSING** ([#5](https://github.com/npstash/gustaw_persona_db/issues/5)) | — | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Minimum score of a match |
-| MAX_SAMPLES | 5 | samples | **MISSING** ([#7](https://github.com/npstash/gustaw_persona_db/issues/7)) | Maximum number of samples of one identity after an add of a sample. A merge keeps all samples |
+| SERVICE_HOST | `127.0.0.1` | — | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Address that the service listens on |
+| SERVICE_PORT | 38446 | — | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Port of the service |
+| MATCH_THRESHOLD | **MISSING** ([#5](https://github.com/npstash/gustav_persona_db/issues/5)) | — | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Minimum score of a match |
+| MAX_SAMPLES | 5 | samples | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Maximum number of samples of one identity after an add of a sample. A merge keeps all samples |
