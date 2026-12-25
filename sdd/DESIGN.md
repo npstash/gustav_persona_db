@@ -1,23 +1,25 @@
 # Design — Persona DB
 
-This project uses the service variant of the SDD process. Section 6 defines the required behaviour of the service.
+**SDD template version:** 2
 
-Not implemented: this document is the design before the implementation. It defines only the API and the data rules. The inside of the service is not designed yet. The open work is in the [GitHub issues](https://github.com/npstash/gustav_persona_db/issues).
+## 1. Constraints
 
-## 1. Overview
+### 1.1 Design constraints
 
-Persona DB stores voice fingerprints and the data about the person of each one. A service asks it whose voice a fingerprint is. A person reviews new voices in a web page, plays their samples and gives them a name.
+- **DC-01** — The service listens on SERVICE_HOST (`127.0.0.1`) only, with no TLS and no authentication.
 
-## 2. Architectural drivers
+### 1.2 Constraint map
 
-- Functional requirements: none. This project has no SRS.
-- Quality attributes: none defined. This project has no QAS.
-- Constraints:
-  - A few hundred identities at most. File storage is sufficient.
-  - Each identity has its own files. A damaged file affects one identity only.
-  - The data is not encrypted. Encryption is a future option.
-  - Each fingerprint has a voice sample, because the review needs to play it.
-  - The service listens on `127.0.0.1` only, with no TLS and no authentication.
+| Constraint | DESIGN items |
+| --- | --- |
+| C-01 | 4, 8 |
+| C-02 | 8 |
+| C-03 | 6.1, 8 |
+| DC-01 | 6.1, 9 |
+
+## 2. Architecture choices
+
+None.
 
 ## 3. System context (C4 level 1)
 
@@ -48,7 +50,7 @@ flowchart TD
 
 ## 5. Components (C4 level 3)
 
-**MISSING:** the components are not designed yet ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
+The components are not designed (DESIGN-OI-01).
 
 ## 6. Interfaces
 
@@ -56,7 +58,7 @@ flowchart TD
 
 #### 6.1.1 HTTP API
 
-HTTP on SERVICE_HOST (`127.0.0.1`), port SERVICE_PORT (38446). No authentication. JSON bodies, except the audio.
+HTTP on SERVICE_HOST (`127.0.0.1`), port SERVICE_PORT (38446), as DC-01 says. JSON bodies, except the audio.
 
 | Operation | Description |
 | --- | --- |
@@ -90,21 +92,28 @@ Rules:
 
 ### 6.2 Component interfaces
 
-**MISSING:** the components are not designed yet (section 5, [#1](https://github.com/npstash/gustav_persona_db/issues/1)).
+The components are not designed (section 5, DESIGN-OI-01).
 
 ## 7. Key flows
+
+### KF-01 — New voice, review and next match
+
+- **Story, requirements or operations:** `POST /identify`, `POST /identities`, `GET /`, `GET /identities/{id}/samples/{sample}`, `PUT /identities/{id}/metadata`
 
 ```mermaid
 sequenceDiagram
     participant A as Audio service
-    participant P as Persona DB
+    participant P as Persona DB service
+    participant D as Data folder
     participant U as Owner
     A->>P: POST /identify (fingerprint)
     P-->>A: no match
     A->>P: POST /identities (fingerprint, sample)
+    P->>D: write the files of the new identity
     P-->>A: new identity ID
     U->>P: open the review page
     U->>P: play the sample, set the name
+    P->>D: write the metadata of the identity
     A->>P: POST /identify (fingerprint of the same voice)
     P-->>A: identity, metadata, score
 ```
@@ -114,7 +123,7 @@ sequenceDiagram
 - One folder for each identity in the data folder.
 - The folder holds the metadata, each fingerprint with the ID of its model, and each voice sample.
 - A write changes only the files of one identity.
-- **MISSING:** the file formats ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
+- The file formats are not designed (DESIGN-OI-01).
 
 ## 9. Deployment
 
@@ -123,21 +132,18 @@ sequenceDiagram
 - `compose.yaml` of this project defines the container, with the restart policy `unless-stopped`.
 - The image holds the code. `prepare.sh` of this project makes the host folders and files. `deploy.sh` of the deployment project deploys the image of a release.
 
-## 10. Architecture decisions
+## 10. Open issues
 
-The decisions are in [ADL.md](ADL.md). This project has no ADR.
+- **DESIGN-OI-01** — The components, the file formats, the technology of the web page ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
+- **DESIGN-OI-02** — The match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustav_persona_db/issues/5)).
+- **DESIGN-OI-03** — After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustav_persona_db/issues/6)).
+- **DESIGN-OI-04** — The configuration keys of the service ([#7](https://github.com/npstash/gustav_persona_db/issues/7)).
 
-## 11. Open issues
-
-- **MISSING:** the components, the file formats, the technology of the web page ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
-- **MISSING:** the match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustav_persona_db/issues/5)).
-- After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustav_persona_db/issues/6)).
-
-## 12. Default values
+## 11. Default values
 
 | Name | Default | Unit | Configuration key | Meaning |
 | --- | --- | --- | --- | --- |
-| SERVICE_HOST | `127.0.0.1` | — | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Address that the service listens on |
-| SERVICE_PORT | 38446 | — | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Port of the service |
-| MATCH_THRESHOLD | **MISSING** ([#5](https://github.com/npstash/gustav_persona_db/issues/5)) | — | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Minimum score of a match |
-| MAX_SAMPLES | 5 | samples | **MISSING** ([#7](https://github.com/npstash/gustav_persona_db/issues/7)) | Maximum number of samples of one identity after an add of a sample. A merge keeps all samples |
+| SERVICE_HOST | `127.0.0.1` | — | DESIGN-OI-04 | Address that the service listens on |
+| SERVICE_PORT | 38446 | — | DESIGN-OI-04 | Port of the service |
+| MATCH_THRESHOLD | DESIGN-OI-02 | — | DESIGN-OI-04 | Minimum score of a match |
+| MAX_SAMPLES | 5 | samples | DESIGN-OI-04 | Maximum number of samples of one identity after an add of a sample. A merge keeps all samples |
