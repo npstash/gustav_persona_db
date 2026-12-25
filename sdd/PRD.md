@@ -1,0 +1,32 @@
+# Product Requirements Document (PRD) — Persona DB
+
+**SDD template version:** 2
+
+## 1. Goal and context
+
+- **Vision:** Persona DB stores voice fingerprints and the data about the person of each one.
+
+## 4. Scope
+
+### In scope
+
+- A service asks Persona DB whose voice a fingerprint is.
+- A person reviews new voices in a web page, plays their samples and gives them a name.
+
+### Out of scope (non-goals)
+
+- Encryption of the data. The data is not encrypted. Encryption is a future option.
+
+## 6. Drivers
+
+None.
+
+## 7. Constraints
+
+- **C-01** — A few hundred identities at most.
+- **C-02** — A damaged file affects one identity only.
+- **C-03** — Each fingerprint has a voice sample, because the review needs to play it.
+
+## 8. Open issues
+
+None.
