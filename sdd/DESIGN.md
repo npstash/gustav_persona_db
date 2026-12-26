@@ -11,16 +11,17 @@
 
 ### 1.1 Design constraints
 
-- **DC-01** — The service listens on SERVICE_HOST (`127.0.0.1`) only, with no TLS and no authentication.
+None.
 
 ### 1.2 PRD map
 
 | Entry | DESIGN items |
 | --- | --- |
-| C-01 | 4, 8 |
-| C-02 | 8 |
-| C-03 | 6.1, 8 |
-| DC-01 | 6.1, 9 |
+| C-01 | 4, 8.1 |
+| C-02 | 8.1 |
+| C-03 | 6.1, 8.1 |
+| C-04 | 6.1.1, 8.2 |
+| C-05 | 6.1.1, 8.2, 9 |
 
 ## 2. Architecture choices
 
@@ -32,12 +33,14 @@ System boundary: the Persona DB service and its data folder.
 
 ```mermaid
 flowchart TD
-    A[Audio service<br/><i>client</i>] -->|identify, submit; HTTP| P[Persona DB<br/><i>this system</i>]
+    A[Audio service<br/><i>client</i>] -->|identify, submit; HTTP, basic authentication| P[Persona DB<br/><i>this system</i>]
     U[Owner<br/><i>person</i>] -->|review in a browser, HTTP| P
+    P -->|secrets, Unix socket| K[Credential daemon<br/><i>external system</i>]
 ```
 
 - **Audio service:** asks for the identity of a fingerprint. It submits fingerprints and voice samples.
 - **Owner:** plays the samples of an identity and edits its metadata.
+- **Credential daemon:** the credential daemon of maya-creds on the host. It gives the API login through the socket CREDENTIAL_SOCKET (section 8.2).
 
 ## 4. Containers (C4 level 2)
 
@@ -48,6 +51,7 @@ flowchart TD
     subgraph P[Persona DB]
         S[Persona DB service<br/><i>Docker container</i>] --> D[(Data folder<br/><i>files, one folder for each identity</i>)]
     end
+    S -->|secrets, Unix socket| K[Credential daemon]
 ```
 
 - **Persona DB service:** the API, the match of fingerprints, the review web page.
@@ -63,7 +67,7 @@ The components are not designed (DESIGN-OI-01).
 
 #### 6.1.1 HTTP API
 
-HTTP on SERVICE_HOST (`127.0.0.1`), port SERVICE_PORT (38446). DC-01 applies. JSON bodies, except the audio.
+HTTP on each address of SERVICE_HOST (`0.0.0.0`), port SERVICE_PORT (38446). Each request needs HTTP basic authentication with the API login (section 8.2). All clients use the same login. JSON bodies, except the audio.
 
 | Operation | Description |
 | --- | --- |
@@ -77,7 +81,7 @@ HTTP on SERVICE_HOST (`127.0.0.1`), port SERVICE_PORT (38446). DC-01 applies. JS
 | `POST /identities/{id}/merge` | Body: `other` (identity ID). Moves the samples and fingerprints of `other` into this identity and deletes `other`. The merged identity can have more than MAX_SAMPLES (5) samples. |
 | `DELETE /identities/{id}` | Deletes the identity with its files. |
 | `GET /` | The review web page (section 6.1.2). |
-| Errors | `400` for a bad request, `404` for an unknown identity or sample, `500` when the service cannot write the files of an identity. A write that fails changes no file of the identity. |
+| Errors | `401` for a request without the API login, `400` for a bad request, `404` for an unknown identity or sample, `500` when the service cannot write the files of an identity. A write that fails changes no file of the identity. |
 
 Rules:
 
@@ -94,6 +98,7 @@ Rules:
 - The owner edits the name and the free fields of an identity.
 - The owner merges two identities of one person.
 - The owner deletes an identity.
+- The way of the owner to the page is not designed (DESIGN-OI-05).
 
 ### 6.2 Component interfaces
 
@@ -123,17 +128,48 @@ sequenceDiagram
     P-->>A: identity, metadata, score
 ```
 
+### KF-02 — Start of the service
+
+- **Story, requirements or operations:** DESIGN 8.2
+
+```mermaid
+sequenceDiagram
+    participant P as Persona DB service
+    participant K as Credential daemon
+    P->>K: get the API login
+    K-->>P: the API login
+    P->>P: open the port
+```
+
 ## 8. Data model
+
+### 8.1 Identities
 
 - One folder for each identity in the data folder.
 - The folder holds the metadata, each fingerprint with the ID of its model, and each voice sample.
 - A write changes only the files of one identity.
 - The file formats are not designed (DESIGN-OI-01).
 
+### 8.2 Secrets
+
+The service gets its secret from the credential store of maya-creds. At the start, it reads the secret by its vault, its system and its key.
+
+- The first source is the credential daemon at CREDENTIAL_SOCKET.
+- The second source is the environment variable of the secret, or the file of `<variable>_FILE`.
+- A missing secret stops the start.
+
+| Secret | Vault key | Environment variable | Used by |
+| --- | --- | --- | --- |
+| API login | `username` and `password` | `GUSTAV_PERSONA_DB_API_USERNAME`, `GUSTAV_PERSONA_DB_API_PASSWORD` | Persona DB service: HTTP basic authentication of each request (section 6.1.1) |
+
+- No file of the repository and no image names a vault or a system. The configuration of the host gives them (DESIGN-OI-04).
+- A client project keeps its own copy of the API login in its own vault.
+
 ## 9. Deployment
 
 - The target environment: ASUS NUC 15 Pro+, Intel Core Ultra 5 225H, 32 GB, Ubuntu Server 26.04 LTS, Docker Engine with the rootful daemon.
-- One Docker container on the target host, with the host network.
+- One Docker container `gustav_persona_db` on the target host, in the Docker network `gustav`. The container publishes no port.
+- Each container in the network `gustav` reaches the service by the container name, port SERVICE_PORT (38446).
 - `compose.yaml` of this project defines the container, with the restart policy `unless-stopped`.
 - The image holds the code. `prepare.sh` of this project makes the host folders and files.
 - `deploy.sh` of the deployment project deploys the image of a release.
@@ -144,12 +180,14 @@ sequenceDiagram
 - **DESIGN-OI-02** — The match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustav_persona_db/issues/5)).
 - **DESIGN-OI-03** — After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustav_persona_db/issues/6)).
 - **DESIGN-OI-04** — The configuration keys of the service ([#7](https://github.com/npstash/gustav_persona_db/issues/7)).
+- **DESIGN-OI-05** — The way of the owner to the review web page. The service publishes no port, and only the containers of the Docker network `gustav` reach it ([#18](https://github.com/npstash/gustav_persona_db/issues/18)).
 
 ## 11. Default values
 
 | Name | Default | Unit | Configuration key | Meaning |
 | --- | --- | --- | --- | --- |
-| SERVICE_HOST | `127.0.0.1` | — | DESIGN-OI-04 | Address that the service listens on |
+| SERVICE_HOST | `0.0.0.0` | — | DESIGN-OI-04 | Address that the service listens on. `0.0.0.0`: each address of the container |
 | SERVICE_PORT | 38446 | — | DESIGN-OI-04 | Port of the service |
 | MATCH_THRESHOLD | DESIGN-OI-02 | — | DESIGN-OI-04 | Minimum score of a match |
+| CREDENTIAL_SOCKET | empty | — | DESIGN-OI-04 | The socket of the credential daemon. Empty: no credential daemon |
 | MAX_SAMPLES | 5 | samples | DESIGN-OI-04 | Maximum number of samples of one identity after an add of a sample. A merge keeps all samples |

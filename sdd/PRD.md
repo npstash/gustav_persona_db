@@ -35,6 +35,8 @@ None.
 - **C-01** — A few hundred identities at most.
 - **C-02** — A damaged file affects one identity only.
 - **C-03** — Each fingerprint has a voice sample, because the review needs to play it.
+- **C-04** — Persona DB holds the voices and the names of persons.
+- **C-05** — The service publishes no port. Only the containers of its Docker networks reach it. These containers are trusted: the service has no TLS and one login that all clients share.
 
 ## 8. Open issues
 
