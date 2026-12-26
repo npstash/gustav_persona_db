@@ -12,7 +12,8 @@ None.
 | --- | --- | --- | --- |
 | DESIGN 6.1.1 | Persona DB service | — | TRACE-OI-01 |
 | DESIGN 6.1.2 | Persona DB service | — | TRACE-OI-02 |
-| DESIGN 8 | Persona DB service | — | TRACE-OI-01 |
+| DESIGN 8.1 | Persona DB service | — | TRACE-OI-01 |
+| DESIGN 8.2 | Persona DB service | — | TRACE-OI-01 |
 
 ## 2. Open issues
 
