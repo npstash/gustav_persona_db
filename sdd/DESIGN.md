@@ -20,7 +20,7 @@
 | C-01 | 4, 8 |
 | C-02 | 8 |
 | C-03 | 6.1, 8 |
-| DC-01 | 6.1, 9 |
+| DC-01 | 6.1 |
 
 ## 2. Architecture choices
 
@@ -133,12 +133,7 @@ sequenceDiagram
 
 ## 9. Deployment
 
-- The target environment: ASUS NUC 15 Pro+, Intel Core Ultra 5 225H, 32 GB, Ubuntu Server 26.04 LTS, Docker Engine with the rootful daemon.
-- One Docker container on the target host, with the host network.
-- `compose.yaml` of this project defines the container, with the restart policy `unless-stopped`.
-- The image holds the code. `prepare.sh` of this project makes the host folders and files.
-- `compose.yaml` and `prepare.sh` are not implemented (DESIGN-OI-05).
-- `deploy.sh` of the deployment project deploys the image of a release.
+None. No deployment script exists (DESIGN-OI-05).
 
 ## 10. Open issues
 
