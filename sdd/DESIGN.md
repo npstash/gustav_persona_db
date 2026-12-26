@@ -11,7 +11,7 @@
 
 ### 1.1 Design constraints
 
-None.
+- **DC-02** — The service publishes no port. Only the containers of its Docker networks reach it. These containers are trusted: the service has no TLS and one login that all clients share.
 
 ### 1.2 PRD map
 
@@ -21,7 +21,7 @@ None.
 | C-02 | 8.1 |
 | C-03 | 6.1, 8.1 |
 | C-04 | 6.1.1, 8.2 |
-| C-05 | 6.1.1, 8.2, 9 |
+| DC-02 | 6.1.1, 8.2, 9 |
 
 ## 2. Architecture choices
 
