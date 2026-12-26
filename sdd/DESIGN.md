@@ -58,7 +58,7 @@ The components are not designed (DESIGN-OI-01).
 
 #### 6.1.1 HTTP API
 
-HTTP on SERVICE_HOST (`127.0.0.1`), port SERVICE_PORT (38446), as DC-01 says. JSON bodies, except the audio.
+HTTP on SERVICE_HOST (`127.0.0.1`), port SERVICE_PORT (38446). DC-01 applies. JSON bodies, except the audio.
 
 | Operation | Description |
 | --- | --- |
