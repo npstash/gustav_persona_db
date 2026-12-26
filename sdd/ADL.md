@@ -20,4 +20,3 @@ The commit ID of each entry below is the last commit of voice_code at the time o
 - 20261218-01 Nestor bdab03229534 A merge keeps all samples of both identities, also more than MAX_SAMPLES
 - 20261226-01 Nestor 54f8022642b8 Persona DB joins the Docker network `gustav`, publishes no port and listens for the containers of that network
 - 20261226-02 Nestor 54f8022642b8 Each request needs HTTP basic authentication with one login that all clients share
-- 20261226-03 Nestor 54f8022642b8 The service gets the login from the credential store of maya-creds

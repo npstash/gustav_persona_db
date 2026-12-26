@@ -17,5 +17,5 @@ None.
 
 ## 2. Open issues
 
-- **TRACE-OI-01** — The HTTP API and the file storage have no code ([#2](https://github.com/npstash/gustav_persona_db/issues/2)).
+- **TRACE-OI-01** — The HTTP API, the file storage and the read of the secrets have no code ([#2](https://github.com/npstash/gustav_persona_db/issues/2)).
 - **TRACE-OI-02** — The review web page has no code ([#3](https://github.com/npstash/gustav_persona_db/issues/3)).

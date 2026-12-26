@@ -34,7 +34,7 @@ System boundary: the Persona DB service and its data folder.
 ```mermaid
 flowchart TD
     A[Audio service<br/><i>client</i>] -->|identify, submit; HTTP, basic authentication| P[Persona DB<br/><i>this system</i>]
-    U[Owner<br/><i>person</i>] -->|review in a browser; HTTP, basic authentication| P
+    U[Owner<br/><i>person</i>] -->|review in a browser, HTTP| P
     P -->|secrets, Unix socket| K[Credential daemon<br/><i>external system</i>]
 ```
 
@@ -98,7 +98,6 @@ Rules:
 - The owner edits the name and the free fields of an identity.
 - The owner merges two identities of one person.
 - The owner deletes an identity.
-- The browser of the owner sends the API login, as each client does.
 - The way of the owner to the page is not designed (DESIGN-OI-05).
 
 ### 6.2 Component interfaces
@@ -129,21 +128,17 @@ sequenceDiagram
     P-->>A: identity, metadata, score
 ```
 
-### KF-02 — Start and a request with the API login
+### KF-02 — Start of the service
 
-- **Story, requirements or operations:** `POST /identify`
+- **Story, requirements or operations:** DESIGN 8.2
 
 ```mermaid
 sequenceDiagram
-    participant A as Audio service
     participant P as Persona DB service
     participant K as Credential daemon
-    P->>K: read the API login (at the start)
-    K-->>P: username, password
-    A->>P: POST /identify with the API login
-    P-->>A: the answer of the operation
-    A->>P: POST /identify without the API login
-    P-->>A: 401
+    P->>K: get the API login
+    K-->>P: the API login
+    P->>P: open the port
 ```
 
 ## 8. Data model
