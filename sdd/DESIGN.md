@@ -6,12 +6,12 @@
 
 - **Fingerprint:** A list of numbers that a model made from a voice. It is also named voice fingerprint.
 - **Identity:** The record of one voice: its fingerprints, its voice samples and its metadata.
-- **Match:** A stored fingerprint with a score that reaches MATCH_THRESHOLD.
+- **Match:** An identity with a score that reaches MATCH_THRESHOLD. The match rule is not designed (DESIGN-OI-02).
 - **Metadata:** The data about the person of an identity: a name and free fields.
 - **Model:** The speaker model that makes fingerprints. Persona DB has no model.
 - **Owner:** The person who plays the samples of an identity and edits its metadata.
 - **Review:** A person plays the samples of a new voice and gives it a name.
-- **Score:** The result of the comparison of two fingerprints of the same model.
+- **Score:** The result of the comparison of a fingerprint with stored fingerprints of the same model. The match rule is not designed (DESIGN-OI-02).
 - **Voice sample:** The audio of a voice that is stored with a fingerprint. It is also named sample.
 
 ## 1. Constraints
