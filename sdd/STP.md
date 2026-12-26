@@ -2,6 +2,14 @@
 
 **SDD template version:** 2
 
+## Terms
+
+None.
+
+## Test environment
+
+None. The tests are not written (STP-OI-01).
+
 ## 1. Unit tests
 
 None.

@@ -2,6 +2,18 @@
 
 **SDD template version:** 2
 
+## Terms
+
+- **Fingerprint:** A list of numbers that a model made from a voice. It is also named voice fingerprint.
+- **Identity:** The record of one voice: its fingerprints, its voice samples and its metadata.
+- **Match:** A stored fingerprint with a score that reaches MATCH_THRESHOLD.
+- **Metadata:** The data about the person of an identity: a name and free fields.
+- **Model:** The speaker model that makes fingerprints. Persona DB has no model.
+- **Owner:** The person who plays the samples of an identity and edits its metadata.
+- **Review:** A person plays the samples of a new voice and gives it a name.
+- **Score:** The result of the comparison of two fingerprints of the same model.
+- **Voice sample:** The audio of a voice that is stored with a fingerprint. It is also named sample.
+
 ## 1. Constraints
 
 ### 1.1 Design constraints
@@ -99,6 +111,7 @@ The components are not designed (section 5, DESIGN-OI-01).
 ### KF-01 — New voice, review and next match
 
 - **Story, requirements or operations:** `POST /identify`, `POST /identities`, `GET /`, `GET /identities/{id}/samples/{sample}`, `PUT /identities/{id}/metadata`
+- **Not implemented:** DESIGN-OI-01
 
 ```mermaid
 sequenceDiagram
@@ -134,7 +147,7 @@ sequenceDiagram
 
 ## 10. Open issues
 
-- **DESIGN-OI-01** — The components, the file formats, the technology of the web page ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
+- **DESIGN-OI-01** — The service is not implemented ([#2](https://github.com/npstash/gustav_persona_db/issues/2), [#3](https://github.com/npstash/gustav_persona_db/issues/3), [#4](https://github.com/npstash/gustav_persona_db/issues/4)). The components, the file formats and the technology of the web page are not designed ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
 - **DESIGN-OI-02** — The match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustav_persona_db/issues/5)).
 - **DESIGN-OI-03** — After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustav_persona_db/issues/6)).
 - **DESIGN-OI-04** — The configuration keys of the service ([#7](https://github.com/npstash/gustav_persona_db/issues/7)).

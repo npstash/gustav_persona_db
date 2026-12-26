@@ -2,6 +2,13 @@
 
 **SDD template version:** 2
 
+## Terms
+
+- **Fingerprint:** A list of numbers that a model made from a voice. It is also named voice fingerprint.
+- **Identity:** The record of one voice: its fingerprints, its voice samples and its metadata.
+- **Review:** A person plays the samples of a new voice and gives it a name.
+- **Voice sample:** The audio of a voice that is stored with a fingerprint. It is also named sample.
+
 ## 1. Goal and context
 
 - **Vision:** Persona DB stores voice fingerprints and the data about the person of each one.
