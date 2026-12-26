@@ -4,15 +4,8 @@
 
 ## Terms
 
-- **Fingerprint:** A list of numbers that a model made from a voice. It is also named voice fingerprint.
-- **Identity:** The record of one voice: its fingerprints, its voice samples and its metadata.
 - **Match:** An identity with a score that reaches MATCH_THRESHOLD. The match rule is not designed (DESIGN-OI-02).
-- **Metadata:** The data about the person of an identity: a name and free fields.
-- **Model:** The speaker model that makes fingerprints. Persona DB has no model.
-- **Owner:** The person who plays the samples of an identity and edits its metadata.
-- **Review:** A person plays the samples of a new voice and gives it a name.
 - **Score:** The result of the comparison of a fingerprint with stored fingerprints of the same model. The match rule is not designed (DESIGN-OI-02).
-- **Voice sample:** The audio of a voice that is stored with a fingerprint. It is also named sample.
 
 ## 1. Constraints
 
@@ -20,14 +13,14 @@
 
 - **DC-01** — The service listens on SERVICE_HOST (`127.0.0.1`) only, with no TLS and no authentication.
 
-### 1.2 Constraint map
+### 1.2 PRD map
 
-| Constraint | DESIGN items |
+| Entry | DESIGN items |
 | --- | --- |
 | C-01 | 4, 8 |
 | C-02 | 8 |
 | C-03 | 6.1, 8 |
-| DC-01 | 6.1, 9 |
+| DC-01 | 6.1 |
 
 ## 2. Architecture choices
 
@@ -92,7 +85,7 @@ Rules:
 - The service compares a fingerprint only with fingerprints of the same model.
 - The service owns the match rule and its threshold. A client does not match fingerprints itself.
 - An identity can have no metadata. Such an identity is a voice that nobody reviewed yet.
-- The service does not make fingerprints. It has no speech model.
+- The service does not make fingerprints. It has no speaker model.
 
 #### 6.1.2 Review web page
 
@@ -111,7 +104,7 @@ The components are not designed (section 5, DESIGN-OI-01).
 ### KF-01 — New voice, review and next match
 
 - **Story, requirements or operations:** `POST /identify`, `POST /identities`, `GET /`, `GET /identities/{id}/samples/{sample}`, `PUT /identities/{id}/metadata`
-- **Not implemented:** DESIGN-OI-01
+- **Not implemented:** DESIGN-OI-05
 
 ```mermaid
 sequenceDiagram
@@ -140,17 +133,15 @@ sequenceDiagram
 
 ## 9. Deployment
 
-- The target environment: ASUS NUC 15 Pro+, Intel Core Ultra 5 225H, 32 GB, Ubuntu Server 26.04 LTS, Docker Engine with the rootful daemon.
-- One Docker container on the target host, with the host network.
-- `compose.yaml` of this project defines the container, with the restart policy `unless-stopped`.
-- The image holds the code. `prepare.sh` of this project makes the host folders and files. `deploy.sh` of the deployment project deploys the image of a release.
+None. No deployment script exists (DESIGN-OI-05).
 
 ## 10. Open issues
 
-- **DESIGN-OI-01** — The service is not implemented ([#2](https://github.com/npstash/gustav_persona_db/issues/2), [#3](https://github.com/npstash/gustav_persona_db/issues/3), [#4](https://github.com/npstash/gustav_persona_db/issues/4)). The components, the file formats and the technology of the web page are not designed ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
+- **DESIGN-OI-01** — The components, the file formats and the technology of the web page are not designed ([#1](https://github.com/npstash/gustav_persona_db/issues/1)).
 - **DESIGN-OI-02** — The match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustav_persona_db/issues/5)).
 - **DESIGN-OI-03** — After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustav_persona_db/issues/6)).
 - **DESIGN-OI-04** — The configuration keys of the service ([#7](https://github.com/npstash/gustav_persona_db/issues/7)).
+- **DESIGN-OI-05** — The service is not implemented: the HTTP API and the file storage ([#2](https://github.com/npstash/gustav_persona_db/issues/2)), the review web page ([#3](https://github.com/npstash/gustav_persona_db/issues/3)), the deployment files ([#4](https://github.com/npstash/gustav_persona_db/issues/4)).
 
 ## 11. Default values
 

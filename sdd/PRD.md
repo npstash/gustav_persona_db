@@ -1,11 +1,13 @@
 # Product Requirements Document (PRD) — Persona DB
 
-**SDD template version:** 2
+**SDD template version:** 2/Service
 
 ## Terms
 
 - **Fingerprint:** A list of numbers that a model made from a voice. It is also named voice fingerprint.
 - **Identity:** The record of one voice: its fingerprints, its voice samples and its metadata.
+- **Metadata:** The data about the person of an identity: a name and free fields.
+- **Model:** The speaker model that makes fingerprints. Persona DB has no model.
 - **Review:** A person plays the samples of a new voice and gives it a name.
 - **Voice sample:** The audio of a voice that is stored with a fingerprint. It is also named sample.
 
