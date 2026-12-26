@@ -20,7 +20,7 @@
 | C-01 | 4, 8 |
 | C-02 | 8 |
 | C-03 | 6.1, 8 |
-| DC-01 | 6.1 |
+| DC-01 | 6.1, 9 |
 
 ## 2. Architecture choices
 
@@ -104,7 +104,6 @@ The components are not designed (section 5, DESIGN-OI-01).
 ### KF-01 — New voice, review and next match
 
 - **Story, requirements or operations:** `POST /identify`, `POST /identities`, `GET /`, `GET /identities/{id}/samples/{sample}`, `PUT /identities/{id}/metadata`
-- **Not implemented:** DESIGN-OI-05
 
 ```mermaid
 sequenceDiagram
@@ -133,7 +132,11 @@ sequenceDiagram
 
 ## 9. Deployment
 
-None. No deployment script exists (DESIGN-OI-05).
+- The target environment: ASUS NUC 15 Pro+, Intel Core Ultra 5 225H, 32 GB, Ubuntu Server 26.04 LTS, Docker Engine with the rootful daemon.
+- One Docker container on the target host, with the host network.
+- `compose.yaml` of this project defines the container, with the restart policy `unless-stopped`.
+- The image holds the code. `prepare.sh` of this project makes the host folders and files.
+- `deploy.sh` of the deployment project deploys the image of a release.
 
 ## 10. Open issues
 
@@ -141,7 +144,6 @@ None. No deployment script exists (DESIGN-OI-05).
 - **DESIGN-OI-02** — The match rule and the default of MATCH_THRESHOLD. They depend on the speaker model, which is not selected yet ([#5](https://github.com/npstash/gustav_persona_db/issues/5)).
 - **DESIGN-OI-03** — After a change of the speaker model, the stored fingerprints do not match new ones. A new fingerprint for each stored sample needs the audio service. This is not designed ([#6](https://github.com/npstash/gustav_persona_db/issues/6)).
 - **DESIGN-OI-04** — The configuration keys of the service ([#7](https://github.com/npstash/gustav_persona_db/issues/7)).
-- **DESIGN-OI-05** — The service is not implemented: the HTTP API and the file storage ([#2](https://github.com/npstash/gustav_persona_db/issues/2)), the review web page ([#3](https://github.com/npstash/gustav_persona_db/issues/3)), the deployment files ([#4](https://github.com/npstash/gustav_persona_db/issues/4)).
 
 ## 11. Default values
 

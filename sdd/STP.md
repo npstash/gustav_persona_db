@@ -20,7 +20,13 @@ None. The tests are not written (STP-OI-01).
 | Item | Tests |
 | --- | --- |
 | DESIGN 6.1.1 | STP-OI-01 |
+| DESIGN 6.1.2 | STP-OI-02 |
+| DESIGN 8 | STP-OI-03 |
+| DESIGN 9 | STP-OI-04 |
 
 ## Open issues
 
 - **STP-OI-01** — The tests of the HTTP API are not written. The test framework and the command are not selected ([#13](https://github.com/npstash/gustav_persona_db/issues/13)).
+- **STP-OI-02** — The tests of the review web page are not written ([#15](https://github.com/npstash/gustav_persona_db/issues/15)).
+- **STP-OI-03** — The tests of the data model are not written ([#16](https://github.com/npstash/gustav_persona_db/issues/16)).
+- **STP-OI-04** — The test of the deployment is not written. It needs the deployment files ([#4](https://github.com/npstash/gustav_persona_db/issues/4)).
