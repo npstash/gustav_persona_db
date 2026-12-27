@@ -167,7 +167,7 @@ The service gets its secret from the credential store of maya-creds. At the star
 
 ## 9. Deployment
 
-- The target environment: ASUS NUC 15 Pro+, Intel Core Ultra 5 225H, 32 GB, Ubuntu Server 26.04 LTS, Docker Engine with the rootful daemon.
+- The target environment: Intel Core Ultra 5 225H, 32 GB, Ubuntu Server 26.04 LTS, Docker Engine with the rootful daemon.
 - One Docker container `gustav_persona_db` on the target host, in the Docker network `gustav`. The container publishes no port.
 - Each container in the network `gustav` reaches the service by the container name, port SERVICE_PORT (38446).
 - `compose.yaml` of this project defines the container, with the restart policy `unless-stopped`.
