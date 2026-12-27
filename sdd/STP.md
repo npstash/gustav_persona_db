@@ -23,7 +23,6 @@ None. The tests are not written (STP-OI-01).
 | DESIGN 6.1.2 | STP-OI-02 |
 | DESIGN 8.1 | STP-OI-03 |
 | DESIGN 8.2 | STP-OI-03 |
-| DESIGN 9 | STP-OI-04 |
 
 ## Open issues
 
